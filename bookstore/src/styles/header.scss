@@ -1,0 +1,31 @@
+header {
+    height: 50px;
+    display: flex;
+    align-items: center;
+    background-color: rgb(233, 233, 233);
+    padding: 0 20px;
+    font-family: Courier New, sans-serif;
+    color: rgb(96, 48, 48);
+
+    h1 {
+        font-weight: normal;
+    }
+
+    nav {
+        margin-left: auto;
+        display: flex;
+        gap: 25px;
+
+        .link {
+            color: rgb(96, 48, 48);
+            text-align: center;
+            text-decoration: none;
+            font-size: 20px;
+            padding: 5px 10px;
+        }
+
+        :hover {
+            text-decoration: underline;
+        }
+    }
+}
