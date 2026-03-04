@@ -10,7 +10,7 @@ const Header = () => {
                 <nav>
                     <Link to="/publishers" className="link">Publishers</Link>
                     <Link to="/books" className="link">Books</Link>
-                    <Link to="/" className="link">Create book</Link>
+                    <Link to="/bookForm" className="link">Create book</Link>
                 </nav>
             </header>
         </div>

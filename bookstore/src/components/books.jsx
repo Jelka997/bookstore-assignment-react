@@ -56,7 +56,7 @@ const Books = () => {
                             <td>{book.authorFullName}</td>
                             <td>{book.publisherName}</td>
                             <td className="no-padding"><button type="button" className="delete-button" onClick={() => deleteOneBook(book.id)}>Delete</button></td>
-                            <td className="no-padding"><button className="update-button" onClick={() => navigate(`edit-book/${book.id}`)}>Edit</button></td>
+                            <td className="no-padding"><button className="update-button" onClick={() => navigate(`/edit-book/${book.id}`)}>Edit</button></td>
                         </tr>
                     ))}
                 </tbody>

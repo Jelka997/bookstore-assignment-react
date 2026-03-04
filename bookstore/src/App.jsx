@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Header from "./components/header";
 import Publishers from "./components/publishers";
 import Books from "./components/books";
+import BookForm from "./components/bookForm";
 
 const App = () => {
   return (
@@ -11,8 +12,10 @@ const App = () => {
       <Routes>
         <Route path="/publishers" element={<Publishers />}></Route>
         <Route path="/books" element={<Books />}></Route>
-      </Routes>
-    </BrowserRouter>
+        <Route path="/bookForm" element={<BookForm />}></Route>
+        <Route path="/edit-book/:id" element={<BookForm />}></Route>
+    </Routes>
+    </BrowserRouter >
   );
 };
 
