@@ -1,13 +1,17 @@
-import React from "react";
+import React, { useContext } from "react";
 import { getAllBooks, deleteBook } from "../services/bookService";
 import { useState, useEffect } from "react";
 import "../styles/book.scss";
-import {useNavigate} from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 const Books = () => {
     const [books, setBooks] = useState([]);
     const [error, setError] = useState('');
     const navigate = useNavigate();
+    const token = localStorage.getItem('token');
+    const role = token
+        ? JSON.parse(atob(token.split('.')[1]))["http://schemas.microsoft.com/ws/2008/06/identity/claims/role"]
+        : null;
 
     async function loadBooks() {
         try {
@@ -55,8 +59,13 @@ const Books = () => {
                             <td>{book.yearCount}</td>
                             <td>{book.authorFullName}</td>
                             <td>{book.publisherName}</td>
-                            <td className="no-padding"><button type="button" className="delete-button" onClick={() => deleteOneBook(book.id)}>Delete</button></td>
-                            <td className="no-padding"><button className="update-button" onClick={() => navigate(`/edit-book/${book.id}`)}>Edit</button></td>
+                            {role === "Editor" ? (
+                                <>
+                                    <td className="no-padding"><button type="button" className="delete-button" onClick={() => deleteOneBook(book.id)}>Delete</button></td>
+                                    <td className="no-padding"><button className="update-button" onClick={() => navigate(`/edit-book/${book.id}`)}>Edit</button></td>
+                                </>
+                            ) : null}
+
                         </tr>
                     ))}
                 </tbody>
