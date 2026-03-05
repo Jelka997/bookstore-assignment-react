@@ -3,7 +3,7 @@ import React, { useState, useContext } from 'react';
 import axios from 'axios';
 import UserContext from './userContext';
 import { useNavigate } from 'react-router-dom';
-import {loginUser} from "../services/userService";
+import { loginUser } from "../services/userService";
 
 const Login = () => {
     const { setUser } = useContext(UserContext);
@@ -11,6 +11,12 @@ const Login = () => {
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
     const navigate = useNavigate();
+
+    const handleGoogleLogin = () => {
+        window.open(
+            "http://localhost:5234/api/Auth/google-login",
+        );
+    };
 
     const handleLogin = async (e) => {
         e.preventDefault();
@@ -21,7 +27,7 @@ const Login = () => {
             const token = await loginUser(userData);
             localStorage.setItem('token', token);
             const payload = JSON.parse(atob(token.split('.')[1]));
-            setUser(payload); 
+            setUser(payload);
             navigate('/profile');
         } catch (err) {
             setError('Login failed. Please check your credentials.');
@@ -41,6 +47,10 @@ const Login = () => {
                     value={password} onChange={(e) => setPassword(e.target.value)} />
             </div>
             <button type="submit">Login</button>
+
+            <button onClick={handleGoogleLogin}>
+                Login with Google
+            </button>
         </form>
     );
 };

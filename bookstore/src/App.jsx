@@ -7,6 +7,7 @@ import BookForm from "./components/bookForm";
 import Login from "./components/login";
 import UserContext from "./components/userContext";
 import Profile from "./components/profile";
+import GoogleCallback from "./components/googleCallback";
 
 const App = () => {
   const [user, setUser] = useState(null);
@@ -21,6 +22,7 @@ const App = () => {
           <Route path="/edit-book/:id" element={<BookForm />}></Route>
           <Route path="/login" element={<Login />}></Route>
           <Route path="/profile" element={<Profile />}></Route>
+          <Route path="/google-callback/*" element={<GoogleCallback />} />
         </Routes>
       </BrowserRouter >
     </UserContext.Provider>
